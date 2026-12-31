@@ -81,6 +81,7 @@ struct basic_string {
 so param_1 + 8 is length of string, so program accepts only strings with 11 symbols(0xb = 11 in decimal)
 
 Next we have do-while loop, where lVar4 is counter, pcVar1 is pointer to current character(base param_1 + offset lVar4), iVar3 is some sum of first 10 symbols and piVar2 is element in some static defined array at address 0x00104020. After renaming variables
+```cpp
 bool CHECK(string *param_1)
 {
   int sum;
@@ -103,6 +104,7 @@ bool CHECK(string *param_1)
   }
   return result;
 }
+```
 From disassembly, part "* *curr_data" is
 00101467 0f af 04 97     IMUL       EAX,dword ptr [param_1 + RDX*0x4]=>DATA
 So elements in data are double words(4 bytes). If we navigate to place where DATA is and change first 40 bytes(10 dwords) to dword type, we will have next picture
